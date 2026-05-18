@@ -1,19 +1,10 @@
 const GROQ_API = 'https://api.groq.com/openai/v1/chat/completions';
 const GROQ_MODEL = 'llama-3.3-70b-versatile'; // free tier, 14,400 req/day
 
-// Built-in key from .env.local (never committed to git)
-const ENV_KEY = import.meta.env.VITE_GROQ_KEY || '';
+const BUILTIN_KEY = import.meta.env.VITE_GROQ_KEY || '';
 
 export function getStoredApiKey() {
-  return localStorage.getItem('codesharp_groq_key') || ENV_KEY;
-}
-
-export function setStoredApiKey(key) {
-  if (key.trim()) {
-    localStorage.setItem('codesharp_groq_key', key.trim());
-  } else {
-    localStorage.removeItem('codesharp_groq_key');
-  }
+  return BUILTIN_KEY;
 }
 
 export async function getAIExplanation(question, selectedOption, apiKey) {

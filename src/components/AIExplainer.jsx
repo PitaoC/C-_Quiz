@@ -17,17 +17,13 @@ function safeMarkdown(text) {
   return { __html: `<p>${html}</p>` };
 }
 
-export default function AIExplainer({ question, selectedOption, onPromptApiKey }) {
+export default function AIExplainer({ question, selectedOption }) {
   const [status, setStatus] = useState('idle'); // idle | loading | done | error
   const [explanation, setExplanation] = useState('');
   const [error, setError] = useState('');
 
   const handleFetch = useCallback(async () => {
     const apiKey = getStoredApiKey();
-    if (!apiKey) {
-      onPromptApiKey?.();
-      return;
-    }
 
     setStatus('loading');
     setError('');
@@ -36,15 +32,10 @@ export default function AIExplainer({ question, selectedOption, onPromptApiKey }
       setExplanation(text);
       setStatus('done');
     } catch (e) {
-      if (e.message === 'NO_KEY') {
-        onPromptApiKey?.();
-        setStatus('idle');
-      } else {
-        setError(e.message);
-        setStatus('error');
-      }
+      setError(e.message);
+      setStatus('error');
     }
-  }, [question, selectedOption, onPromptApiKey]);
+  }, [question, selectedOption]);
 
   if (status === 'idle') {
     return (
@@ -80,7 +71,7 @@ export default function AIExplainer({ question, selectedOption, onPromptApiKey }
 
   return (
     <div className="ai-result">
-      <div className="ai-result-header">✨ AI Explanation <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: '0.8rem' }}>via Gemini</span></div>
+      <div className="ai-result-header">✨ AI Explanation <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: '0.8rem' }}>via Groq</span></div>
       <div
         className="ai-result-body"
         dangerouslySetInnerHTML={safeMarkdown(explanation)}

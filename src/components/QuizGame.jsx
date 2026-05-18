@@ -22,8 +22,7 @@ export default function QuizGame({
   onNextQuestion,
   onUseHint,
   onBookmark,
-  onExit,
-  onPromptApiKey
+  onExit
 }) {
   const isCorrect = answered && selectedOption === question.correct;
   const cfg = MODE_CONFIG[mode];
@@ -148,7 +147,6 @@ export default function QuizGame({
             <AIExplainer
               question={question}
               selectedOption={selectedOption}
-              onPromptApiKey={onPromptApiKey}
             />
           </div>
         )}

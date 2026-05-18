@@ -14,8 +14,7 @@ function App() {
   const [screen, setScreen] = useState('modes'); // 'modes', 'quiz', 'results'
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [soundOn, setSoundOn] = useState(true);
-  const [showApiKeyPrompt, setShowApiKeyPrompt] = useState(false);
-  
+
   // Game state
   const [currentMode, setCurrentMode] = useState(null);
   const [questions, setQuestions] = useState([]);
@@ -351,8 +350,6 @@ function App() {
         soundOn={soundOn}
         onToggleDarkMode={() => setIsDarkMode(!isDarkMode)}
         onToggleSound={() => setSoundOn(!soundOn)}
-        showApiKeyPrompt={showApiKeyPrompt}
-        onApiKeyPromptDone={() => setShowApiKeyPrompt(false)}
       />
 
       {screen === 'modes' && (
@@ -379,7 +376,6 @@ function App() {
           onUseHint={handleUseHint}
           onBookmark={handleBookmark}
           onExit={handleExitToModes}
-          onPromptApiKey={() => setShowApiKeyPrompt(true)}
         />
       )}
 
