@@ -482,7 +482,10 @@
 
         <div id="feedback" class="feedback">
           <h3 id="feedbackTitle"></h3>
+          <p id="feedbackHowItWorks" style="margin-bottom:8px;"></p>
+          <p id="feedbackLogic" style="margin-bottom:8px;"></p>
           <p id="feedbackExplanation"></p>
+          <p id="feedbackProblem" style="margin-top:8px;"></p>
           <p id="feedbackConcept" style="margin-top:8px;"></p>
         </div>
 
@@ -517,15 +520,6 @@
         title: "Quiz Mode",
         description: "100 questions, 30s each, full score and grade.",
         timer: 30,
-        total: 100,
-        suddenDeath: false,
-        practiceFeedback: true
-      },
-      quiz_notimer: {
-        key: "quiz_notimer",
-        title: "No Timer Quiz",
-        description: "100 questions, no timer, full score and grade.",
-        timer: null,
         total: 100,
         suddenDeath: false,
         practiceFeedback: true
@@ -1830,7 +1824,10 @@
       options: document.getElementById("options"),
       feedback: document.getElementById("feedback"),
       feedbackTitle: document.getElementById("feedbackTitle"),
+      feedbackHowItWorks: document.getElementById("feedbackHowItWorks"),
+      feedbackLogic: document.getElementById("feedbackLogic"),
       feedbackExplanation: document.getElementById("feedbackExplanation"),
+      feedbackProblem: document.getElementById("feedbackProblem"),
       feedbackConcept: document.getElementById("feedbackConcept"),
       nextBtn: document.getElementById("nextBtn"),
       hintBtn: document.getElementById("hintBtn"),
@@ -2189,6 +2186,30 @@
       }));
     }
 
+    function describeProblem(q) {
+      const problemByType = {
+        output: "The challenge is tracing the code exactly and spotting the C++ rule that changes the result.",
+        bug: "The problem is a defect in the code, so you need to identify what is wrong before it behaves correctly.",
+        logic: "The challenge is following the state changes step by step to get the final value.",
+        error: "The problem is identifying whether the code fails at compile time, runtime, or only logically.",
+        fill: "The problem is choosing the replacement that makes the code compile and behave as intended."
+      };
+
+      return problemByType[q.type] || "The problem is to understand the code carefully and identify the key C++ rule being tested.";
+    }
+
+    function describeLogic(q) {
+      const logicByType = {
+        output: "Logic: read the statements in order, apply operator precedence, and trace what reaches cout.",
+        bug: "Logic: the code is trying to do one thing, but a mistake in the implementation changes the result.",
+        logic: "Logic: track the variable updates step by step until the final value is reached.",
+        error: "Logic: decide whether the code is valid syntax, fails at runtime, or breaks a language rule.",
+        fill: "Logic: choose the replacement that keeps the program behavior correct and consistent."
+      };
+
+      return logicByType[q.type] || "Logic: follow the code carefully, line by line, and apply the relevant C++ rule.";
+    }
+
     function selectAnswer(index, timedOut = false) {
       if (appState.answered) return;
       appState.answered = true;
@@ -2239,7 +2260,16 @@
       refs.feedbackTitle.textContent = timedOut
         ? `Time Up. Correct: ${letterOf(q.correct)}`
         : (isCorrect ? "Correct" : `Incorrect. Correct: ${letterOf(q.correct)}`);
+      refs.feedbackHowItWorks.textContent = appState.mode === "practice"
+        ? `How it works: ${q.explanation}`
+        : "";
+      refs.feedbackLogic.textContent = appState.mode === "practice"
+        ? describeLogic(q)
+        : "";
       refs.feedbackExplanation.textContent = q.explanation;
+      refs.feedbackProblem.textContent = appState.mode === "practice"
+        ? `Problem: ${describeProblem(q)} ${q.concept ? `Concept: ${q.concept}` : ""}`
+        : "";
       refs.feedbackConcept.textContent = `Concept: ${q.concept}`;
       refs.nextBtn.classList.remove("hidden");
 
